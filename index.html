@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World War II: An Annotated Exhibit Timeline</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="hero">
+        <nav class="museum-bar" aria-label="Project navigation">
+          <a class="mark" href="#timeline">
+            <span class="mark-stamp">1940s</span>
+            <span>World War II Timeline</span>
+          </a>
+          <div class="nav-actions">
+            <div class="audio-controls" aria-label="Music controls">
+              <button class="icon-btn" id="audioPlayPause" type="button" title="Play music" aria-label="Play music">
+                <span aria-hidden="true">▶</span>
+              </button>
+              <button class="icon-btn" id="audioRestart" type="button" title="Start music over" aria-label="Start music over">
+                <span aria-hidden="true">↺</span>
+              </button>
+              <button class="icon-btn active" id="audioLoop" type="button" title="Loop music on" aria-label="Loop music on" aria-pressed="true">
+                <span aria-hidden="true">∞</span>
+              </button>
+            </div>
+            <button class="nav-btn" id="openEditor" type="button">Curator Login</button>
+          </div>
+        </nav>
+
+        <section class="hero-grid" aria-labelledby="pageTitle">
+          <div class="hero-copy">
+            <p class="eyebrow" id="heroEyebrow">An annotated museum exhibit</p>
+            <h1 id="pageTitle">World War II: Turning Points, 1939-1945</h1>
+            <p class="hero-summary" id="heroSummary">
+              Move through the war as a gallery visitor: read the visible annotation cards, open each date for artifacts and sources, and use the controls to advance through the story.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#timeline">Enter Timeline</a>
+              <button class="secondary-action" id="startTour" type="button">Start Guided Tour</button>
+            </div>
+          </div>
+          <aside class="hero-panel" aria-label="Project requirements">
+            <span class="panel-label">Teacher checklist</span>
+            <strong id="eventCount">20+ historical dates</strong>
+            <span id="annotationCount">10+ annotated entries</span>
+            <span id="sourceDomainCount">0 unique source domains</span>
+            <span id="heroChecklistNote">Images, video/audio links, and sources supported</span>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section class="controls-band" aria-label="Timeline controls">
+          <div class="progress-card">
+            <span class="kicker">Current stop</span>
+            <strong id="currentStop">September 1, 1939</strong>
+          </div>
+          <div class="control-cluster">
+            <button class="tool-btn" id="prevEvent" type="button">Previous</button>
+            <button class="tool-btn dark" id="nextEvent" type="button">Next</button>
+            <label class="filter-label" for="categoryFilter">Theater</label>
+            <select id="categoryFilter">
+              <option value="all">All theaters</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="timeline-stage" id="timeline" aria-label="World War II annotated timeline">
+          <div class="timeline-rail" aria-hidden="true"></div>
+          <ol class="timeline-list" id="timelineList"></ol>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="event-dialog" id="eventDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close event details">×</button>
+      <div class="dialog-media" id="dialogMedia"></div>
+      <div class="dialog-body">
+        <p class="eyebrow" id="dialogDate"></p>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogAnnotation"></p>
+        <div class="detail-grid">
+          <div id="significanceBlock">
+            <span class="detail-label">Why it mattered</span>
+            <p id="dialogSignificance"></p>
+          </div>
+          <div>
+            <span class="detail-label">Sources</span>
+            <ul class="source-list" id="dialogSources"></ul>
+          </div>
+        </div>
+        <div id="dialogMediaEmbed"></div>
+        <div class="dialog-actions">
+          <button class="tool-btn" id="dialogPrev" type="button">Previous</button>
+          <button class="tool-btn dark" id="dialogNext" type="button">Next</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="editor-dialog" id="editorDialog" aria-labelledby="editorTitle">
+      <button class="dialog-close" id="closeEditor" type="button" aria-label="Close curator panel">×</button>
+      <section class="login-view" id="loginView">
+        <p class="eyebrow">Curator access</p>
+        <h2 id="editorTitle">Add or revise timeline dates</h2>
+        <p class="muted">Enter the project editor credentials to continue.</p>
+        <form id="loginForm" class="stacked-form">
+          <label>Username <input id="username" autocomplete="username" required /></label>
+          <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
+          <button class="primary-action" type="submit">Unlock Editor</button>
+        </form>
+      </section>
+
+      <section class="editor-view hidden" id="editorView">
+        <div class="editor-head">
+          <div>
+            <p class="eyebrow">Curator desk</p>
+            <h2>Project editor</h2>
+          </div>
+          <div class="editor-tools">
+            <button class="tool-btn" id="copyDocText" type="button">Copy Doc Text</button>
+            <button class="tool-btn" id="downloadDocText" type="button">Download Text</button>
+            <button class="tool-btn" id="exportJson" type="button">Export JSON</button>
+            <label class="file-import">Import JSON <input id="importJson" type="file" accept="application/json" /></label>
+            <button class="tool-btn warn" id="resetData" type="button">Reset Project</button>
+          </div>
+        </div>
+        <details class="editor-panel">
+          <summary>
+            <span>
+              <span class="eyebrow">Exhibit intro</span>
+              <strong>Landing section</strong>
+            </span>
+            <span class="summary-action">Edit</span>
+          </summary>
+          <form id="heroForm" class="editor-form">
+            <label>Small title <input id="heroEyebrowInput" required maxlength="80" /></label>
+            <label>Large title <input id="heroTitleInput" required maxlength="120" /></label>
+            <label>Checklist note <input id="heroChecklistInput" required maxlength="120" /></label>
+            <label class="wide">Background image URL <input id="heroBackgroundInput" type="url" placeholder="Leave blank for the default books image" /></label>
+            <label class="wide">Intro text <textarea id="heroSummaryInput" required rows="4"></textarea></label>
+            <div class="form-actions wide">
+              <button class="primary-action" type="submit">Update Top Section</button>
+              <button class="tool-btn" id="resetHero" type="button">Reset Top Section</button>
+            </div>
+          </form>
+        </details>
+
+        <section class="editor-panel event-manager">
+          <div class="panel-title-row">
+            <div>
+              <p class="eyebrow">Timeline entries</p>
+              <h3>Events and order</h3>
+            </div>
+            <div class="form-actions">
+              <button class="primary-action" id="newEventButton" type="button">Add Timeline Event</button>
+              <button class="tool-btn" id="sortByDate" type="button">Sort by Date</button>
+            </div>
+          </div>
+          <div class="edit-list" id="editList"></div>
+        </section>
+
+        <section class="editor-panel event-workspace hidden" id="eventWorkspace">
+          <div class="section-heading">
+            <p class="eyebrow">Event workspace</p>
+            <h3 id="editorModeTitle">Add an event</h3>
+          </div>
+          <form id="eventForm" class="editor-form">
+            <label>Date <input id="eventDate" type="date" required /></label>
+            <label>Title <input id="eventTitle" required maxlength="90" /></label>
+            <label>Theater
+              <select id="eventCategory">
+                <option>Europe</option>
+                <option>Pacific</option>
+                <option>Home Front</option>
+                <option>Holocaust</option>
+                <option>Diplomacy</option>
+              </select>
+            </label>
+            <div class="image-editor wide">
+              <div class="image-editor-head">
+                <label>Images</label>
+                <button class="tool-btn compact-btn" id="addImage" type="button">+ Add image</button>
+              </div>
+              <div class="image-fields" id="imageFields"></div>
+            </div>
+            <div class="thumbnail-crop wide">
+              <div class="source-editor-head">
+                <label>Timeline thumbnail crop</label>
+                <button class="tool-btn compact-btn" id="resetThumbCrop" type="button">Center</button>
+              </div>
+              <div class="crop-grid">
+                <label>Horizontal focus
+                  <input id="thumbFocusX" type="range" min="0" max="100" value="50" />
+                </label>
+                <label>Vertical focus
+                  <input id="thumbFocusY" type="range" min="0" max="100" value="50" />
+                </label>
+              </div>
+              <div class="thumb-preview" id="thumbPreview"></div>
+            </div>
+            <label>Video or audio URL <input id="eventMedia" placeholder="YouTube, Vimeo, MP3, etc." /></label>
+            <div class="source-editor wide">
+              <div class="source-editor-head">
+                <label>Sources</label>
+                <button class="tool-btn compact-btn" id="addSource" type="button">+ Add source</button>
+              </div>
+              <div class="source-fields" id="sourceFields"></div>
+            </div>
+            <label class="wide">Visible annotation <textarea id="eventAnnotation" required rows="4"></textarea></label>
+            <label class="wide">Significance notes <textarea id="eventSignificance" rows="4" placeholder="Optional"></textarea></label>
+            <div class="form-actions wide">
+              <button class="primary-action" id="saveEventButton" type="submit">Save Event</button>
+              <button class="tool-btn" id="cancelEdit" type="button">Close Form</button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </dialog>
+
+    <template id="timelineItemTemplate">
+      <li class="timeline-item">
+        <article class="event-card">
+          <button class="date-pin" type="button"></button>
+          <button class="event-thumb hidden" type="button" aria-label="Open exhibit stop image preview"></button>
+          <div class="event-content">
+            <div class="event-meta">
+              <time></time>
+              <span class="category-pill"></span>
+            </div>
+            <h3></h3>
+            <p></p>
+            <button class="read-more" type="button">Open exhibit stop</button>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <audio id="ambientAudio" loop preload="none">
+      <source src="audio/boogie-woogie.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="app.js"></script>
+  </body>
+</html>
