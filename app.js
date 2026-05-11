@@ -28,7 +28,7 @@ const seedEvents = [
     "sources": [
       "https://www.bbc.co.uk/teach/articles/z6pjgwx"
     ],
-    "annotation": "Great Britain wanted to avoid another war in Europe. But Nazi Germany wanted to expand by taking over other countries including Czechoslovakia. British Prime Minister Neville Chamberlain along with France and Adolf Hilter of Germany, signed an agreement on September 30, 1938 called the Munich Agreement. This gave the region of Sudetenland to Germany. The agreement also made Germany promise not to take over any more countries.",
+    "annotation": "Great Britain wanted to avoid another war in Europe. But Nazi Germany wanted to expand by taking over other countries including Czechoslovakia. British Prime Minister Neville Chamberlain along with France and Adolf Hitler of Germany, signed an agreement on September 30, 1938 called the Munich Agreement. This gave the region of Sudetenland to Germany. The agreement also made Germany promise not to take over any more countries.",
     "significance": "This agreement was a failed attempt to prevent another war in Europe."
   },
   {
@@ -54,7 +54,7 @@ const seedEvents = [
   {
     "id": "a3433c6a-963c-4a67-8ad4-582cd3b4d2c5",
     "date": "1939-09-03",
-    "title": "Britian, France, Australia and New Zealand Declare War on Germany",
+    "title": "Britain, France, Australia and New Zealand Declare War on Germany",
     "category": "Europe",
     "image": "https://img.newspapers.com/img/img?clippingId=84598783",
     "images": [
@@ -66,7 +66,7 @@ const seedEvents = [
     "sources": [
       "https://www.history.com/this-day-in-history/september-3/britain-and-france-declare-war-on-germany"
     ],
-    "annotation": "On September 3, 1939, Britian and France began bombing Germany after the Germans invaded Poland. Soon after, a British ocean linder named the Athenia, was sunk by a German Submarine. 1,100 people including 112 Americans were killed in the attack.",
+    "annotation": "On September 3, 1939, Britain and France began bombing Germany after the Germans invaded Poland. Soon after, a British ocean liner named the Athenia, was sunk by a German submarine. 1,100 people including 112 Americans were killed in the attack.",
     "significance": "Many other countries were becoming involved, expanding the size of the war."
   },
   {
@@ -84,7 +84,7 @@ const seedEvents = [
     "sources": [
       "https://www.history.com/this-day-in-history/november-30/ussr-attacks-finland"
     ],
-    "annotation": "The Soviet Army crossed into Finland with 465,000 men and 1,000 aircraft. The Soviets thought the battle would be easy and even wore summer uniforms. But when Helsinki, Finland was invaded, many people died and others were injured. Photos of the dead and injured were hung up everywhere to inspire Finland to keep fighting. On March, 1940, Finald lost a land bridge to the Soviet Union.",
+    "annotation": "The Soviet Army crossed into Finland with 465,000 men and 1,000 aircraft. The Soviets thought the battle would be easy and even wore summer uniforms. But when Helsinki, Finland was invaded, many people died and others were injured. Photos of the dead and injured were hung up everywhere to inspire Finland to keep fighting. On March, 1940, Finland lost a land bridge to the Soviet Union.",
     "significance": "Russia was now part of World War II through its invadion of Denmark and Norway. This became known as the Winter War."
   },
   {
@@ -1087,6 +1087,16 @@ async function playAmbientAudio() {
   updateAudioButtons();
 }
 
+async function tryAutoplayAmbientAudio() {
+  ambientAudio.volume = 0.18;
+  try {
+    await ambientAudio.play();
+  } catch {
+    // Most browsers block sound until the first click; the play button remains available.
+  }
+  updateAudioButtons();
+}
+
 audioPlayPause.addEventListener("click", async () => {
   if (ambientAudio.paused) {
     await playAmbientAudio();
@@ -1259,6 +1269,7 @@ async function initializeApp() {
   renderSourceInputs();
   renderTimeline();
   updateAudioButtons();
+  await tryAutoplayAmbientAudio();
 }
 
 initializeApp();
